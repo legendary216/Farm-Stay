@@ -6,6 +6,7 @@ import { PricingAndRules } from "@/components/PricingAndRules";
 import { BookingCalendar } from "@/components/BookingCalendar";
 import { Footer } from "@/components/Footer";
 import { WhatsappBUtton } from "@/components/WhatsappBUtton";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 
 export default function Home() {
   return (
@@ -26,13 +27,15 @@ export default function Home() {
         </section>
         
         <section id="booking">
-          <Suspense fallback={
-            <div className="py-24 px-6 text-center text-gray-500 min-h-[400px] flex items-center justify-center">
-              <p className="text-lg">Loading calendar...</p>
-            </div>
-          }>
-            <BookingCalendar />
-          </Suspense>
+          <RevealOnScroll>
+            <Suspense fallback={
+              <div className="py-24 px-6 text-center text-gray-500 min-h-[400px] flex items-center justify-center">
+                <p className="text-lg">Loading calendar...</p>
+              </div>
+            }>
+              <BookingCalendar />
+            </Suspense>
+          </RevealOnScroll>
         </section>
       </main>
       <WhatsappBUtton />
